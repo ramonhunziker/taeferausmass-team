@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Täferausmass</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="symbole/icon-192.png"><link rel="apple-touch-icon" href="symbole/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Täferausmass"><meta name="theme-color" content="#e6bd7c">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="team.css">
+</head>
+<body>
+<div id="vorschau" hidden></div>
+<div id="neu" hidden>Es gibt eine neue Version. <button class="btn sm go">Neu laden</button></div>
+<header class="top">
+  <h1>Täferausmass</h1>
+  <input class="pname" id="pname" data-b="p:name" aria-label="Projektname" placeholder="Projektname"><button class="btn kopfb" data-act="kopfTog">Projektdaten</button><input class="pmeta" id="pnr" data-b="p:nr" aria-label="Projektnummer" placeholder="Projekt-Nr."><input class="pmeta" id="pkom" data-b="p:kom" aria-label="Kommission" placeholder="Kommission"><label class="pm">Gemessen von<input class="pmeta" id="pmvon" data-b="p:messVon" placeholder="Name"></label><label class="pm">am<input class="pmeta" id="pmam" type="date" data-b="p:messAm"></label>
+  <div class="acts">
+    <button class="btn" data-act="projects">Projekte</button>
+    <button class="btn" data-act="new">Neu</button>
+    <button class="btn" data-act="export">Export / Druck</button>
+    <button class="btn" data-act="t-team">Konto</button>
+  </div>
+  <div class="save" id="save"></div>
+</header>
+<div id="band"></div>
+<div class="kpi">
+  <div class="figs" id="figs"></div>
+  <nav class="tabs" id="tabs">
+    <a href="#flaechen" data-t="flaechen">Flächen</a>
+    <a href="#material" data-t="material">Material</a>
+    <a href="#auswertung" data-t="auswertung">Auswertung</a>
+    <a href="#zuschnitt" data-t="zuschnitt">Zuschnitt</a>
+  </nav>
+</div>
+<div id="lenWarn"></div>
+<main>
+  <section class="pane" id="p-flaechen">
+    <div class="surf">
+      <div id="addbar"></div><div class="list" id="list"></div>
+      <div id="editor"></div>
+    </div>
+  </section>
+  <section class="pane" id="p-material">
+    <div class="edhead"><h2>Material und Ansätze</h2><button class="btn" data-act="addMat">+ Material</button></div>
+    
+    <div class="mats" id="mats"></div>
+    <div class="box sec" id="glob"></div>
+  </section>
+  <section class="pane" id="p-auswertung"><div id="res"></div></section>
+  <section class="pane" id="p-zuschnitt"><div id="cut"></div></section>
+</main>
+<button class="undoF" data-act="undo" id="undoBtn" title="Rückgängig (Ctrl+Z)">↶ Rückgängig</button>
+<div class="dlg" id="dlg"><div class="box" id="dlgBox"></div></div>
+<div id="meldung" role="status"></div>
+<div id="schirm" hidden></div>
+<script src="config.js"></script>
+<script src="merge.js"></script>
+<script src="server.js"></script>
+<script src="app.js"></script>
+<script src="demo.js"></script>
+<script src="team.js"></script>
+</body>
+</html>

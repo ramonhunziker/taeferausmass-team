@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import M from '../merge.js';
+const S=(id,B,x={})=>({id,name:id,raum:'1',gesch:'EG',mat:'m1',B,hL:2500,ops:[],...x});
+const base={id:'p',name:'A',g:{kapp:20},mats:[{id:'m1',deck:115}],surfaces:[S('a',1000),S('b',2000)]};
+const ch=f=>{const c=M.clone(base);f(c);return c};
+test('verschiedene Wände werden ohne Rückfrage zusammengeführt',()=>{const r=M.merge3(base,ch(c=>{c.surfaces[0].B=1111;c.surfaces.push(S('c',5))}),ch(c=>{c.surfaces[1].B=2222;c.surfaces.push(S('d',6))}));assert.equal(r.konflikte.length,0);assert.deepEqual(r.daten.surfaces.map(s=>[s.id,s.B]),[['a',1111],['b',2222],['c',5],['d',6]].sort((x,y)=>r.daten.surfaces.findIndex(s=>s.id===x[0])-r.daten.surfaces.findIndex(s=>s.id===y[0])))});
+test('gleiche Wand: Masse nie mischen, sondern fragen',()=>{const m=ch(c=>c.surfaces[0].B=1),t=ch(c=>c.surfaces[0].hL=2);const r=M.merge3(base,m,t);assert.equal(r.konflikte.length,1);assert.equal(r.konflikte[0].key,'s:a');const w=M.merge3(base,m,t,{'s:a':'m'});assert.equal(w.konflikte.length,0);assert.deepEqual([w.daten.surfaces[0].B,w.daten.surfaces[0].hL],[1,2500])});
+test('Name ändern und Masse ändern stört sich nicht',()=>{const r=M.merge3(base,ch(c=>c.surfaces[0].name='X'),ch(c=>c.surfaces[0].B=9));assert.equal(r.konflikte.length,0);assert.deepEqual([r.daten.surfaces[0].name,r.daten.surfaces[0].B],['X',9])});
+test('gelöschte Wand kommt zurück, wenn der andere sie gemessen hat',()=>{const r=M.merge3(base,ch(c=>c.surfaces.shift()),ch(c=>c.surfaces[0].B=9));assert.ok(r.daten.surfaces.find(s=>s.id==='a'&&s.B===9));const q=M.merge3(base,ch(c=>c.surfaces.shift()),base);assert.equal(q.daten.surfaces.length,1)});
+test('gebrauchtes Material bleibt',()=>{const b=ch(c=>c.mats.push({id:'m2',deck:1}));const m=M.clone(b);m.mats.pop();const t=M.clone(b);t.surfaces.push(S('z',1,{mat:'m2'}));assert.ok(M.merge3(b,m,t).daten.mats.find(x=>x.id==='m2'))});
+test('Feldreihenfolge spielt keine Rolle',()=>assert.equal(M.canon({a:1,b:{c:1,d:2}}),M.canon({b:{d:2,c:1},a:1})));
+test('Häkchen einzeln',()=>assert.deepEqual(M.haken({a:1,b:1},{a:1,c:1},{a:1,b:1,d:1}),{a:1,c:1,d:1}));
