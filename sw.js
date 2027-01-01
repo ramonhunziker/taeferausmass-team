@@ -1,5 +1,5 @@
 /* Macht das Programm ohne Internet verfügbar. Bei jeder Änderung am Programm VERSION erhöhen. */
-const VERSION='taefer-1';
+const VERSION='taefer-2';
 const DATEIEN=['./','index.html','app.css','team.css','config.js','merge.js','server.js','app.js','demo.js','team.js','manifest.webmanifest','symbole/icon-180.png','symbole/icon-192.png','symbole/icon-512.png',
   'vendor/jspdf.umd.min.js','vendor/jspdf.plugin.autotable.min.js','vendor/exceljs.min.js',
   ...[400,500,600].map(w=>`vendor/barlow-latin-${w}-normal.woff2`),...[500,600,700].map(w=>`vendor/barlow-condensed-latin-${w}-normal.woff2`)];
